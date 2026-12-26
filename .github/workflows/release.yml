@@ -98,6 +98,8 @@ jobs:
           echo "keychain=$keychain" >> "$GITHUB_OUTPUT"
           security set-keychain-settings -lut 3600 "$keychain"
           security unlock-keychain -p "$password" "$keychain"
+          # codesign on macOS 26 finds an identity only in a keychain that is on the search list.
+          security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
           security import "$p12" -k "$keychain" -P "$SIGNING_P12_PASSWORD" -T /usr/bin/codesign
           rm "$p12"
           # Without this codesign asks for the keychain password in a dialog nobody can answer.

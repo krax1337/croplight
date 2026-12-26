@@ -4,8 +4,8 @@
 #   scripts/bundle.sh                                   ad hoc, as "Croplight Dev.app"
 #   CODESIGN_IDENTITY=<SHA-1 or name> scripts/bundle.sh  with the release certificate, as "Croplight.app"
 #
-# CODESIGN_KEYCHAIN=<file> looks the certificate up in that keychain, which does not have to be on
-# the user's search list.
+# CODESIGN_KEYCHAIN=<file> looks the certificate up in that keychain only. On macOS 26 it has to be
+# on the user's search list as well.
 set -eu
 
 cd "$(dirname "$0")/.."
