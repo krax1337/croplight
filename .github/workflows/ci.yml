@@ -14,10 +14,12 @@ concurrency:
 jobs:
   lint:
     name: Hooks, secrets, swift format
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
+    outputs:
+      app: ${{ steps.changes.outputs.app }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,9 +29,22 @@ jobs:
       # The commit hook sees staged files only; this reads the whole history.
       - run: gitleaks git --no-banner --redact
       - run: prek run --all-files
+      - name: Look for changes to more than text
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # An unknown base, as after a force push, makes git fail and counts as a change.
+          if git diff --quiet "$BASE" HEAD -- . ':!*.md' ':!docs/' ':!.github/ISSUE_TEMPLATE/'; then
+            echo "app=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          fi
 
   test:
     name: Test and bundle
+    needs: lint
+    if: needs.lint.outputs.app == 'true'
     # The default Xcode of this image is an Xcode 26, so the app is built against the macOS 26 SDK.
     runs-on: macos-26
     timeout-minutes: 30
