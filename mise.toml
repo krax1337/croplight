@@ -1,0 +1,26 @@
+# Tools and entry points for this project: `mise install`, then `mise run setup` once.
+# Swift comes with Xcode or the Command Line Tools, 6.2 or later with the macOS 26 SDK.
+[tools]
+prek = "0.5.10"
+gitleaks = "8.30.1"
+
+[tasks.setup]
+description = "Install the git hooks"
+run = "prek install"
+
+[tasks.build]
+description = "Build the app and sign it ad hoc: build/Croplight Dev.app"
+run = "scripts/bundle.sh"
+
+[tasks.test]
+description = "Run the unit tests"
+# Without Xcode an incremental build does not find the macros of Swift Testing by itself.
+run = 'swift test -Xswiftc -plugin-path -Xswiftc "$(dirname "$(xcrun --find swift)")/../lib/swift/host/plugins/testing"'
+
+[tasks.lint]
+description = "swift format check, warnings are errors"
+run = "swift format lint --strict --recursive Package.swift Sources Tests scripts"
+
+[tasks.icon]
+description = "Render docs/icon.svg to Resources/AppIcon.icns"
+run = "swift scripts/icon.swift"

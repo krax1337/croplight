@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Croplight">
+  <!-- scripts/icon.swift draws "small" at 32 pixels and below, "large" at every other size. -->
+  <path fill="#33373F" d="M640.6 100C722.2 100 763 100 799.8 112.1L806.9 113.9C854.9 131.3 892.7 169.1 910.1 217.1L911.9 224.2C924 261 924 301.8 924 383.4L924 640.6C924 722.2 924 763 911.9 799.8L910.1 806.9C892.7 854.9 854.9 892.7 806.9 910.1L799.8 911.9C763 924 722.2 924 640.6 924L383.4 924C301.8 924 261 924 224.2 911.9L217.1 910.1C169.1 892.7 131.3 854.9 113.9 806.9L112.1 799.8C100 763 100 722.2 100 640.6L100 383.4C100 301.8 100 261 112.1 224.2L113.9 217.1C131.3 169.1 169.1 131.3 217.1 113.9L224.2 112.1C261 100 301.8 100 383.4 100Z"/>
+  <g id="large">
+    <path fill="#FFBE3D" d="M240 320h544v384H240z"/>
+    <g fill="none" stroke="#FFF" stroke-width="24">
+      <path stroke-dasharray="63.1 42.1" stroke-dashoffset="-42.1" d="M228 308h568M228 716h568"/>
+      <path stroke-dasharray="72.0 48.0" stroke-dashoffset="-48.0" d="M228 308v408M796 308v408"/>
+    </g>
+    <path fill="#FFF" d="M192 272h72v72h-72zM760 272h72v72h-72zM192 680h72v72h-72zM760 680h72v72h-72z"/>
+  </g>
+  <g id="small" display="none">
+    <path fill="#FFBE3D" d="M256 320h512v384H256z"/>
+    <path fill="#FFF" d="M192 256h128v128H192zM704 256h128v128H704zM192 640h128v128H192zM704 640h128v128H704z"/>
+  </g>
+</svg>

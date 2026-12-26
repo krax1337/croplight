@@ -1,0 +1,1 @@
+identifier "io.github.krax1337.croplight" and certificate leaf = H"98CC9A69D1155E8DC6B003BDF3FE49902798D86A"

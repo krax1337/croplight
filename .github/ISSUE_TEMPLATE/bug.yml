@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not do what it should
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead. Check that a screenshot you attach shows nothing private.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Croplight version
+      description: Menu bar icon → About Croplight.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Air M4, macOS 26.4
+    validations:
+      required: true
+  - type: input
+    id: displays
+    attributes:
+      label: Displays
+      description: If the bug is about what a screenshot looks like or where the tools appear.
+      placeholder: built-in display and a 27-inch 5K to its left
